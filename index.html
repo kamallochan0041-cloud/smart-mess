@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Mess</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <strong>Smart Mess</strong>
+  <span id="who"></span>
+  <button type="button" id="logout" hidden>Log out</button>
+</header>
+<p id="status" role="status" hidden></p>
+
+<main>
+  <!-- Login and registration -->
+  <section id="authView" class="narrow" hidden>
+    <h1>Pay only for the meals you eat</h1>
+    <form id="loginForm" class="card">
+      <h2>Log in</h2>
+      <label>Email<input name="email" type="email" required autocomplete="username"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+      <button>Log in</button>
+    </form>
+    <form id="registerForm" class="card">
+      <h2>New student</h2>
+      <label>Name<input name="name" required minlength="2" maxlength="80"></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Password (8+ characters)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+      <button>Create account</button>
+    </form>
+  </section>
+
+  <!-- Student -->
+  <section id="studentView" hidden>
+    <div class="card">
+      <h2>Wallet balance</h2>
+      <p class="big" id="balance"></p>
+      <p class="muted">Add money at the mess office.</p>
+    </div>
+    <div class="card">
+      <h2>Today's menu</h2>
+      <ul id="todayMeals" class="list"></ul>
+      <figure id="qrBox" hidden>
+        <img id="qrImage" alt="Your meal QR code">
+        <figcaption id="qrNote"></figcaption>
+        <details><summary>Camera not working?</summary><textarea id="qrText" readonly rows="4"></textarea></details>
+      </figure>
+    </div>
+    <div class="card wide">
+      <h2>Monthly bill</h2>
+      <div class="row">
+        <input id="billMonth" type="month" aria-label="Bill month">
+        <button type="button" id="downloadBill">Download CSV</button>
+        <strong id="billTotal"></strong>
+      </div>
+      <div class="chart"><canvas id="spendChart"></canvas></div>
+    </div>
+    <div class="card wide">
+      <h2>Meal history</h2>
+      <div class="scroll"><table><thead><tr><th>Date</th><th>Meal</th><th>Menu</th><th>Charged</th></tr></thead><tbody id="history"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- Admin -->
+  <section id="adminView" hidden>
+    <div class="card">
+      <h2>Scan a student's QR</h2>
+      <button type="button" id="camera">Start camera</button>
+      <div id="reader"></div>
+      <form id="scanForm">
+        <label>Or paste the code<input name="token" required></label>
+        <button>Mark attendance</button>
+      </form>
+      <p id="scanResult" class="big" role="status"></p>
+    </div>
+    <div class="card">
+      <h2>Menu and prices</h2>
+      <form id="mealForm">
+        <label>Date<input name="date" type="date" required></label>
+        <label>Meal<select name="mealType"><option>breakfast</option><option>lunch</option><option>dinner</option></select></label>
+        <label>Menu<input name="menu" required minlength="2" maxlength="300"></label>
+        <label>Price (₹)<input name="price" type="number" min="0.01" max="5000" step="0.01" required></label>
+        <button>Save meal</button>
+      </form>
+      <ul id="adminMeals" class="list"></ul>
+    </div>
+    <div class="card wide">
+      <h2>Daily attendance</h2>
+      <input id="day" type="date" aria-label="Attendance date">
+      <ul id="counts" class="list"></ul>
+      <div class="scroll"><table><thead><tr><th>Student</th><th>Email</th><th>Meal</th></tr></thead><tbody id="attendance"></tbody></table></div>
+    </div>
+    <div class="card wide">
+      <h2>Monthly revenue</h2>
+      <div class="row">
+        <input id="reportMonth" type="month" aria-label="Report month">
+        <strong id="reportTotal"></strong>
+      </div>
+      <div class="chart"><canvas id="revenueChart"></canvas></div>
+    </div>
+    <div class="card wide">
+      <h2>Students</h2>
+      <div class="scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Balance</th><th>Add money</th><th>Account</th></tr></thead><tbody id="students"></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
